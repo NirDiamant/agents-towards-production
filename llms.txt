@@ -48,6 +48,7 @@
 - [FastAPI Agent](https://github.com/NirDiamant/agents-towards-production/tree/main/tutorials/fastapi-agent): Exposing an agent as an HTTP API.
 - [AWS AgentCore](https://github.com/NirDiamant/agents-towards-production/tree/main/tutorials/aws_agentcore): Deploying agents on AWS.
 - [RunPod GPU Deploy](https://github.com/NirDiamant/agents-towards-production/tree/main/tutorials/runpod-gpu-deploy): Serving models on rented GPUs.
+- [Deploy Agent with Floo](https://github.com/NirDiamant/agents-towards-production/tree/main/tutorials/deploy-agent-with-floo): Deploying and operating an agent-built app in production through Floo's remote MCP server.
 - [On-Prem LLM with Ollama](https://github.com/NirDiamant/agents-towards-production/tree/main/tutorials/on-prem-llm-ollama): Running models on your own hardware.
 
 ## Model Customization
