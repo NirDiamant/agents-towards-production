@@ -16,6 +16,14 @@ def chunks_for(index, doc_id):
     return sorted((k[1], text) for k, (text, _) in index.by_key.items() if k[0] == doc_id)
 
 
+def test_empty_batch_is_a_noop():
+    idx, counters = Index(append_only=False), Counters()
+
+    assert ingest_naive(iter(()), idx, counters) == 0
+    assert idx.size() == 0
+    assert (counters.parsed, counters.embedded, counters.upserted) == (0, 0, 0)
+
+
 def test_corrected_document_leaves_no_stale_chunks():
     idx, c = Index(append_only=False), Counters()
     ingest_naive([BAD, OTHER], idx, c)
