@@ -71,6 +71,7 @@ class Index:
 class Boom(Exception): pass
 
 def ingest_naive(docs, index, c, fail_at=None):
+    processed = 0
     for n, doc in enumerate(docs):
         if fail_at is not None and n == fail_at:
             raise Boom(f"embedding provider returned 429 at document {n}")
@@ -79,7 +80,8 @@ def ingest_naive(docs, index, c, fail_at=None):
         for i, ch in enumerate(chunks):
             index.upsert(doc["id"], i, ch, embed(ch, c), c)
         index.prune(doc["id"], len(chunks))
-    return n + 1
+        processed += 1
+    return processed
 
 if __name__ == "__main__":
     docs = make_corpus(5000)
